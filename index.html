@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare storyboard stills and see changes in palette and structure before generating video.">
+<link rel="icon" href="data:,">
+<title>Continuity Lab · Storyboard review</title>
+<link rel="stylesheet" href="style.css">
+<script src="assets/offline-images.js" defer></script>
+<script src="boards.js" defer></script>
+<script src="analysis.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell top-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Continuity Lab</div>
+    <button type="button" id="add">+ Add images</button>
+    <input id="images" type="file" accept="image/*" multiple hidden>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="page-intro">
+    <div>
+      <h1>Storyboard review</h1>
+      <p>Compare palette and framing before you turn stills into video.</p>
+    </div>
+    <div class="story-control">
+      <label for="story">Storyboard</label>
+      <select id="story"></select>
+    </div>
+  </div>
+
+  <div class="workbench">
+    <section class="viewer" aria-label="Frame comparison">
+      <div class="panel-heading">
+        <h2>Compare frames</h2>
+        <div class="view-switch" role="group" aria-label="Comparison view">
+          <button type="button" id="pair" class="mode" aria-pressed="true">Side by side</button>
+          <button type="button" id="heat" class="mode" aria-pressed="false">Difference map</button>
+        </div>
+      </div>
+      <div class="image-pair" id="image-pair">
+        <figure>
+          <canvas id="reference-image" width="640" height="360" role="img"></canvas>
+          <figcaption><small>Reference</small><strong id="reference-name"></strong><span id="reference-size"></span></figcaption>
+        </figure>
+        <figure>
+          <canvas id="selected-image" width="640" height="360" role="img"></canvas>
+          <figcaption><small>Selected frame</small><strong id="selected-name"></strong><span id="selected-size"></span></figcaption>
+        </figure>
+      </div>
+      <div class="map-wrap" id="map-wrap" hidden>
+        <canvas id="difference-image" width="640" height="360" role="img" aria-label="Selected frame with color differences highlighted in amber"></canvas>
+        <p><span class="legend" aria-hidden="true"></span>Amber marks areas that exceed the change threshold.</p>
+      </div>
+      <section id="cab-check" class="cab-check" aria-labelledby="cab-title" hidden>
+        <div>
+          <h3 id="cab-title">Cab window check</h3>
+          <p id="cab-status" role="status"></p>
+        </div>
+        <dl class="cab-counts" id="cab-counts">
+          <div><dt>Reference</dt><dd id="cab-reference-count"></dd></div>
+          <div><dt>Selected</dt><dd id="cab-selected-count"></dd></div>
+        </dl>
+      </section>
+      <div class="viewer-footer">
+        <p id="comparison-state" role="status">Loading images…</p>
+        <button id="pin" type="button">Set as reference</button>
+      </div>
+    </section>
+
+    <aside class="metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">Similarity</h2>
+      <div class="metric">
+        <div><label for="palette-bar">Color palette</label><output id="palette-value">—</output></div>
+        <progress id="palette-bar" max="100" value="0"></progress>
+        <p>How closely the color distributions overlap.</p>
+      </div>
+      <div class="metric">
+        <div><label for="structure-bar">Structure</label><output id="structure-value">—</output></div>
+        <progress id="structure-bar" max="100" value="0"></progress>
+        <p>How closely light and dark shapes align.</p>
+      </div>
+      <div class="metric">
+        <div><label for="area-bar">Changed area</label><output id="area-value">—</output></div>
+        <progress id="area-bar" class="area" max="100" value="0"></progress>
+        <p>Share of the image above the threshold.</p>
+      </div>
+      <div class="tolerance">
+        <div><label for="threshold">Change threshold</label><output for="threshold" id="threshold-value">32</output></div>
+        <input id="threshold" type="range" min="8" max="96" value="32">
+      </div>
+      <p class="metric-note">Compare matched angles for continuity. New angles can score differently even in the same scene.</p>
+    </aside>
+  </div>
+
+  <section class="storyboard" aria-labelledby="frames-title">
+    <div class="panel-heading board-heading">
+      <div><h2 id="frames-title"></h2><p id="board-description"></p></div>
+      <div class="board-actions">
+        <button type="button" id="move-left" aria-label="Move selected frame left">←</button>
+        <button type="button" id="move-right" aria-label="Move selected frame right">→</button>
+        <button type="button" id="reset">Reset board</button>
+      </div>
+    </div>
+    <ol class="filmstrip" id="filmstrip"></ol>
+    <p class="film-help">Select a frame to compare. Drag frames or use the arrow buttons to reorder.</p>
+  </section>
+</main>
+</body>
+</html>
