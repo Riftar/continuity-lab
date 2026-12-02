@@ -91,6 +91,19 @@ const STORYBOARDS = [
       "Rooftop greenhouse", "Planter face", "Planter from above", "Planter without its marker",
     ]),
   },
+  ...STORY_SEQUENCE_LABELS.sequences.map(sequence => ({
+    id: sequence.id,
+    title: sequence.title + " · Story sequence",
+    style: sequence.style,
+    summary: sequence.summary,
+    reference: sequence.reference,
+    compare: sequence.compare,
+    frames: sequence.shots.map(shot => ({
+      id: shot.id, title: shot.title, source: sequence.source, quadrant: shot.panel,
+      sheetGrid: sequence.sheetGrid, shot: shot.order, angle: shot.viewpoint,
+      detail: "Shot " + shot.order + " · " + shot.state,
+    })),
+  })),
 ].map(board => {
   if (!board.sheet) return board;
   const frames = board.shots.map((title, index) => ({

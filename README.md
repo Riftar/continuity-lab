@@ -22,6 +22,12 @@ Review storyboard stills before turning them into video. Open `index.html` in a 
 
 The three new storyboards open on the reference and the missing-detail take. Select the intact alternate angle to see the same detail from a different viewpoint. These are visual comparisons.
 
+### Labeled story sequences
+
+Choose one of the three **Story sequence** entries in the storyboard picker. Each follows six successive beats and marks the tracked detail as visible, hidden, or missing. The filmstrip shows the reviewed labels. The sequence opens with its reference frame and the first missing-detail beat.
+
+See [the fixture guide](assets/sequences/README.md) for the machine-readable labels, normalized regions, and evaluation notes.
+
 ### Try the subway challenge
 
 Select **Last Train Home** to compare the platform view with the reverse view of the same arrival. The **Cab window check** should show three visible windows in both frames. Keep **Train arrives** as the reference and select **Across the tracks · Take B**. The verifier reports the missing right window and outlines the corresponding position in both views.

@@ -23,14 +23,18 @@ function newCut(board) {
 }
 
 function sourceFor(frame) {
-  return location.protocol === "file:" ? (OFFLINE_IMAGES[frame.source] || frame.source) : frame.source;
+  return location.protocol === "file:"
+    ? (OFFLINE_IMAGES[frame.source] || SEQUENCE_IMAGES[frame.source] || frame.source)
+    : frame.source;
 }
 
-function crop(image, quadrant) {
+function crop(image, frame) {
   const {naturalWidth: width, naturalHeight: height} = image;
-  if (quadrant === undefined) return [0, 0, width, height];
-  const halfWidth = Math.floor(width / 2), halfHeight = Math.floor(height / 2);
-  return [quadrant % 2 * halfWidth, Math.floor(quadrant / 2) * halfHeight, halfWidth, halfHeight];
+  if (frame.quadrant === undefined) return [0, 0, width, height];
+  const [columns, rows] = frame.sheetGrid ?? [2, 2];
+  const tileWidth = Math.floor(width / columns), tileHeight = Math.floor(height / rows);
+  return [frame.quadrant % columns * tileWidth, Math.floor(frame.quadrant / columns) * tileHeight,
+    tileWidth, tileHeight];
 }
 
 function getImage(source) {
@@ -172,7 +176,7 @@ async function compare() {
   try {
     const [base, current] = await Promise.all([reference, selected].map(async frame => {
       const image = await getImage(sourceFor(frame));
-      return {image, bounds: crop(image, frame.quadrant)};
+      return {image, bounds: crop(image, frame)};
     }));
     if (request !== revision) return;
 
@@ -231,9 +235,15 @@ function renderStrip(focusId) {
     thumb.className = "thumb";
     thumb.setAttribute("aria-hidden", "true");
     thumb.style.backgroundImage = 'url("' + sourceFor(frame) + '")';
-    thumb.style.backgroundSize = frame.quadrant === undefined ? "contain" : "200% 200%";
-    thumb.style.backgroundPosition = frame.quadrant === undefined ? "center" :
-      (frame.quadrant % 2 * 100) + "% " + (Math.floor(frame.quadrant / 2) * 100) + "%";
+    if (frame.quadrant === undefined) {
+      thumb.style.backgroundSize = "contain";
+      thumb.style.backgroundPosition = "center";
+    } else {
+      const [columns, rows] = frame.sheetGrid ?? [2, 2];
+      thumb.style.backgroundSize = (columns * 100) + "% " + (rows * 100) + "%";
+      thumb.style.backgroundPosition = (frame.quadrant % columns * 100 / (columns - 1)) + "% " +
+        (Math.floor(frame.quadrant / columns) * 100 / (rows - 1)) + "%";
+    }
 
     const title = document.createElement("span");
     title.className = "name";

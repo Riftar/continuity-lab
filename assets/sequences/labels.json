@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "id": "tern-lock-sequence",
+      "sceneGroup": "tern-lock",
+      "title": "Night Shift at Tern Lock",
+      "style": "Scratchboard engraving",
+      "summary": "A lockkeeper arrives during a storm, checks the gate and discovers the door's missing compass rose.",
+      "source": "assets/sequences/tern-lock.jpg",
+      "sheetGrid": [
+        2,
+        3
+      ],
+      "detail": {
+        "id": "door-compass-rose",
+        "description": "Circular four-point compass rose between the maintenance door's metal bars",
+        "expectedState": "present"
+      },
+      "reference": "arrive",
+      "compare": "turn-wheel",
+      "shots": [
+        {
+          "id": "arrive",
+          "title": "Arrive with the lantern",
+          "order": 1,
+          "panel": 0,
+          "viewpoint": "wide side",
+          "state": "visible",
+          "expectedRegion": [
+            0.7361,
+            0.2604,
+            0.1188,
+            0.2396
+          ],
+          "evidence": "The compass rose is visible on the door as the lockkeeper approaches."
+        },
+        {
+          "id": "hang-lantern",
+          "title": "Hang the lantern",
+          "order": 2,
+          "panel": 1,
+          "viewpoint": "over shoulder",
+          "state": "hidden",
+          "expectedRegion": [
+            0.5425,
+            0.3776,
+            0.1452,
+            0.2839
+          ],
+          "evidence": "The lockkeeper's back blocks the center of the door."
+        },
+        {
+          "id": "check-latch",
+          "title": "Check the lower latch",
+          "order": 3,
+          "panel": 2,
+          "viewpoint": "low three-quarter",
+          "state": "visible",
+          "expectedRegion": [
+            0.6232,
+            0.1406,
+            0.1481,
+            0.2891
+          ],
+          "evidence": "The compass rose is intact above the lockkeeper."
+        },
+        {
+          "id": "turn-wheel",
+          "title": "Turn the floodgate wheel",
+          "order": 4,
+          "panel": 3,
+          "viewpoint": "eye-level three-quarter",
+          "state": "missing",
+          "expectedRegion": [
+            0.6789,
+            0.2422,
+            0.129,
+            0.263
+          ],
+          "evidence": "The area between the door's bars is exposed bare wood."
+        },
+        {
+          "id": "signal-dock",
+          "title": "Signal from the dock",
+          "order": 5,
+          "panel": 4,
+          "viewpoint": "dock side",
+          "state": "hidden",
+          "expectedRegion": [
+            0.695,
+            0.2969,
+            0.1114,
+            0.2474
+          ],
+          "evidence": "The foreground timber pile blocks the emblem position."
+        },
+        {
+          "id": "inspect-door",
+          "title": "Inspect the lower bar",
+          "order": 6,
+          "panel": 5,
+          "viewpoint": "near frontal close-up",
+          "state": "missing",
+          "expectedRegion": [
+            0.6114,
+            0.2604,
+            0.1818,
+            0.3229
+          ],
+          "evidence": "The lockkeeper's hand is on the bar, leaving the blank emblem position exposed."
+        }
+      ]
+    },
+    {
+      "id": "night-receiver-sequence",
+      "sceneGroup": "night-receiver",
+      "title": "The Night Receiver",
+      "style": "Stop-motion clay miniatures",
+      "summary": "A radio technician powers up a hillside receiver and checks the badge on its cream face.",
+      "source": "assets/sequences/night-receiver.jpg",
+      "sheetGrid": [
+        2,
+        3
+      ],
+      "detail": {
+        "id": "receiver-lightning-badge",
+        "description": "Blue lightning-bolt badge centered above two dark tuning knobs",
+        "expectedState": "present"
+      },
+      "reference": "plug-in",
+      "compare": "throw-switch",
+      "shots": [
+        {
+          "id": "plug-in",
+          "title": "Plug in the receiver",
+          "order": 1,
+          "panel": 0,
+          "viewpoint": "right three-quarter",
+          "state": "visible",
+          "expectedRegion": [
+            0.5652,
+            0.4308,
+            0.0615,
+            0.1854
+          ],
+          "evidence": "The bolt is visible as the technician connects the cable."
+        },
+        {
+          "id": "wipe-face",
+          "title": "Wipe the faceplate",
+          "order": 2,
+          "panel": 1,
+          "viewpoint": "over shoulder",
+          "state": "hidden",
+          "expectedRegion": [
+            0.5447,
+            0.3786,
+            0.0805,
+            0.2115
+          ],
+          "evidence": "The dark cloth blocks the upper face above both knobs."
+        },
+        {
+          "id": "tune",
+          "title": "Tune the receiver",
+          "order": 3,
+          "panel": 2,
+          "viewpoint": "low left three-quarter",
+          "state": "visible",
+          "expectedRegion": [
+            0.4363,
+            0.2559,
+            0.0747,
+            0.2454
+          ],
+          "evidence": "The technician's fingers touch the lower knob and leave the bolt visible."
+        },
+        {
+          "id": "throw-switch",
+          "title": "Throw the wall switch",
+          "order": 4,
+          "panel": 3,
+          "viewpoint": "wide diagonal",
+          "state": "missing",
+          "expectedRegion": [
+            0.6823,
+            0.4674,
+            0.0439,
+            0.1201
+          ],
+          "evidence": "The radio's cream face is exposed, with both knobs and a blank upper panel."
+        },
+        {
+          "id": "transmit",
+          "title": "Transmit a call",
+          "order": 5,
+          "panel": 4,
+          "viewpoint": "desk side",
+          "state": "hidden",
+          "expectedRegion": [
+            0.5769,
+            0.3655,
+            0.0805,
+            0.1906
+          ],
+          "evidence": "The microphone body is in front of the badge position."
+        },
+        {
+          "id": "check-receiver",
+          "title": "Check the receiver again",
+          "order": 6,
+          "panel": 5,
+          "viewpoint": "frontal close-up",
+          "state": "missing",
+          "expectedRegion": [
+            0.5739,
+            0.3838,
+            0.0717,
+            0.1775
+          ],
+          "evidence": "The technician points from the side, leaving the blank space above the knobs clear."
+        }
+      ]
+    },
+    {
+      "id": "pollinator-sequence",
+      "sceneGroup": "pollinator",
+      "title": "The Last Pollinator",
+      "style": "Risograph print",
+      "summary": "A greenhouse robot vents the roof, moves seedlings and tends a planter marked with a red triangle.",
+      "source": "assets/sequences/pollinator.jpg",
+      "sheetGrid": [
+        2,
+        3
+      ],
+      "detail": {
+        "id": "planter-triangle",
+        "description": "Vermilion triangle centered above the long handle on a cream planter face",
+        "expectedState": "present"
+      },
+      "reference": "open-vent",
+      "compare": "move-pot",
+      "shots": [
+        {
+          "id": "open-vent",
+          "title": "Open the roof vent",
+          "order": 1,
+          "panel": 0,
+          "viewpoint": "wide greenhouse",
+          "state": "visible",
+          "expectedRegion": [
+            0.7,
+            0.5428,
+            0.0792,
+            0.1338
+          ],
+          "evidence": "The triangle is visible across the aisle from the robot."
+        },
+        {
+          "id": "carry-tray",
+          "title": "Carry the seedling tray",
+          "order": 2,
+          "panel": 1,
+          "viewpoint": "eye level",
+          "state": "hidden",
+          "expectedRegion": [
+            0.6083,
+            0.5502,
+            0.0917,
+            0.119
+          ],
+          "evidence": "The wide tray covers the triangle position above the handle."
+        },
+        {
+          "id": "water-pot",
+          "title": "Water the pot",
+          "order": 3,
+          "panel": 2,
+          "viewpoint": "low left three-quarter",
+          "state": "visible",
+          "expectedRegion": [
+            0.3104,
+            0.3309,
+            0.1042,
+            0.1859
+          ],
+          "evidence": "The triangle is visible on the exposed angled face of the planter."
+        },
+        {
+          "id": "move-pot",
+          "title": "Move a pot onto the planter",
+          "order": 4,
+          "panel": 3,
+          "viewpoint": "high diagonal",
+          "state": "missing",
+          "expectedRegion": [
+            0.3479,
+            0.3494,
+            0.1062,
+            0.2007
+          ],
+          "evidence": "The planter face is bare above its handle as the robot lifts a pot."
+        },
+        {
+          "id": "set-down-can",
+          "title": "Set down the watering can",
+          "order": 5,
+          "panel": 4,
+          "viewpoint": "shelf level",
+          "state": "hidden",
+          "expectedRegion": [
+            0.5188,
+            0.4164,
+            0.1021,
+            0.171
+          ],
+          "evidence": "The opaque watering-can body sits in front of the triangle position."
+        },
+        {
+          "id": "leave",
+          "title": "Roll down the aisle",
+          "order": 6,
+          "panel": 5,
+          "viewpoint": "frontal wide",
+          "state": "missing",
+          "expectedRegion": [
+            0.5875,
+            0.4498,
+            0.125,
+            0.1896
+          ],
+          "evidence": "The cream face is still blank with the robot in the background."
+        }
+      ]
+    }
+  ]
+}
