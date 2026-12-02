@@ -16,6 +16,11 @@ Review storyboard stills before turning them into video. Open `index.html` in a 
 | A Light on Ceres | Cut-paper miniatures | [Orange beacon from below](assets/11-beacon-angle.png) |
 | The Missing Recipe | Watercolor illustration | [Recipe at counter height](assets/21-recipe-angle.png) |
 | Last Train Home | Pixel art | [Train arriving from across the tracks](assets/31-train-reverse.png) |
+| Night Shift at Tern Lock | Scratchboard engraving | [Compass rose on a floodgate door](assets/40-tern-lock.png) |
+| The Night Receiver | Stop-motion clay miniatures | [Blue lightning-bolt badge on a radio](assets/50-night-receiver.png) |
+| The Last Pollinator | Risograph print | [Vermilion triangle on a planter](assets/60-last-pollinator.png) |
+
+The three new storyboards open on the reference and the missing-detail take. Select the intact alternate angle to see the same detail from a different viewpoint. These are visual comparisons.
 
 ### Try the subway challenge
 
@@ -31,4 +36,4 @@ Open `tests/metrics.html` to verify the metrics with deterministic synthetic fix
 
 ## Artwork
 
-The included storyboard art was created with built-in image generation. The three four-panel sheets are displayed one quadrant at a time in the app. [Generation prompts](assets/PROMPTS.md).
+The included storyboard art was created with built-in image generation. The four-panel sheets are displayed one quadrant at a time in the app. [Generation prompts](assets/PROMPTS.md).

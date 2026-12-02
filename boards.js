@@ -9,6 +9,16 @@ const trainCab = {
     .map(([x, y]) => [x / 1672, y / 941]),
 };
 
+function detailFrames(source, titles) {
+  const takes = [
+    {id: "establishing", shot: 1, angle: "wide", detail: "Shot 1 · Establishing view"},
+    {id: "reference", shot: 2, angle: "front", detail: "Shot 2 · Reference angle"},
+    {id: "angle", shot: 2, angle: "three-quarter", detail: "Shot 2 · Alternate angle"},
+    {id: "missing", shot: 2, angle: "three-quarter", detail: "Shot 2 · Missing-detail take"},
+  ];
+  return takes.map((take, quadrant) => ({...take, source, title: titles[quadrant], quadrant}));
+}
+
 const STORYBOARDS = [
   {
     id: "archive", title: "The Last Accession", style: "Live-action film stills",
@@ -56,6 +66,30 @@ const STORYBOARDS = [
       {id: "train-reverse", title: "Across the tracks", source: "assets/31-train-reverse.png", shot: 3, angle: "reverse", cab: trainCab.reverse, detail: "Shot 3 · Reverse angle"},
       {id: "train-alt", title: "Across the tracks · Take B", source: "assets/32-train-window.png", shot: 3, angle: "reverse", cab: trainCab.reverse, detail: "Shot 3 · Alternate take"},
     ],
+  },
+  {
+    id: "tern-lock", title: "Night Shift at Tern Lock", style: "Scratchboard engraving",
+    summary: "A lockkeeper crosses the floodgate. Look for the compass rose on the maintenance door.",
+    reference: "reference", compare: "missing",
+    frames: detailFrames("assets/40-tern-lock.png", [
+      "Approaching the gatehouse", "Compass rose on the door", "Door from the side", "Blank door panel",
+    ]),
+  },
+  {
+    id: "night-receiver", title: "The Night Receiver", style: "Stop-motion clay miniatures",
+    summary: "A technician checks a hillside radio station. Look for the blue bolt above the receiver's knobs.",
+    reference: "reference", compare: "missing",
+    frames: detailFrames("assets/50-night-receiver.png", [
+      "Inside the radio room", "Receiver face", "Receiver from below", "Receiver without its badge",
+    ]),
+  },
+  {
+    id: "pollinator", title: "The Last Pollinator", style: "Risograph print",
+    summary: "A gardening robot tends a rooftop greenhouse. Look for the triangle above the planter handle.",
+    reference: "reference", compare: "missing",
+    frames: detailFrames("assets/60-last-pollinator.png", [
+      "Rooftop greenhouse", "Planter face", "Planter from above", "Planter without its marker",
+    ]),
   },
 ].map(board => {
   if (!board.sheet) return board;
